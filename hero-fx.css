@@ -1,0 +1,8 @@
+/* Transaction background + cursor spotlight for the homepage hero. */
+.hero{--mx:50%;--my:30%;position:relative;overflow:hidden}
+.hero-fx{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.hero-spot{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle 320px at var(--mx) var(--my),rgba(217,243,106,.16),rgba(217,243,106,.05) 45%,transparent 70%);opacity:0;transition:opacity .45s ease}
+.hero.is-lit .hero-spot{opacity:1}
+.hero-copy,.hero-visual,.hero-foot{position:relative;z-index:2}
+.hero:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(15,48,40,.55),transparent 55%)}
+@media(prefers-reduced-motion:reduce){.hero-spot{display:none}}

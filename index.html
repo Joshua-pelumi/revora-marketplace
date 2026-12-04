@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-                    <meta charset="UTF-8">
+                                <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#173f35">
   <meta name="description" content="REVORA is Igbo-Ora's trusted marketplace for verified pre-loved phones and laptops, with protected payments and local inspection.">
@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="responsive.css">
   <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="hero-fx.css">
 <link rel="stylesheet" href="kitguard.css">
 <meta name="description" content="The trusted place to buy and sell used phones and laptops in Igbo-Ora. Real people, checked devices, protected payments." data-tao1-meta>
 <meta property="og:title" content="REVORA — Good devices. New beginnings." data-tao1-meta>
@@ -33,6 +34,8 @@
   </header>
   <main id="app">
     <section class="hero">
+      <canvas class="hero-fx" aria-hidden="true"></canvas>
+      <div class="hero-spot" aria-hidden="true"></div>
       <div class="hero-copy">
         <div class="eyebrow light"><span class="eyebrow-line"></span> PRE-LOVED. PROPERLY VERIFIED.</div>
         <h1>Good devices.<br><em>New beginnings.</em></h1>
@@ -42,8 +45,8 @@
       </div>
       <div class="hero-visual">
         <div class="hero-orbit"></div><span class="hero-spark">✳</span>
-        <div class="hero-photo"><img loading="lazy" data-photo="A premium editorial product photograph of a used but pristine iPhone 13 in midnight dark colour, standing upright on a sculptural pale sage green pedestal, soft warm cream studio background, elegant s" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/55e05de0a6767a31c2ee.webp" alt="A premium editorial product photograph of a used but pristine iPhone 13 in midnight dark colour, standing upright on a s"></div>
-        <div hidden aria-hidden="true"><img loading="lazy" data-photo="Clean pre-owned iPhone 13 in midnight colour on a warm neutral studio surface, dual rear cameras visible, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/0177e1663d8971eed04e.webp" alt="Clean pre-owned iPhone 13 in midnight colour on a warm neutral studio surface, dual rear cameras visible"><img loading="lazy" data-photo="Slim silver MacBook Air M1 laptop open at a three-quarter angle on a warm cream desk, soft daylight, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/64f13a4763feff976146.webp" alt="Slim silver MacBook Air M1 laptop open at a three-quarter angle on a warm cream desk, soft daylight"><img loading="lazy" data-photo="Clean Samsung Galaxy S22 smartphone in soft green on a warm neutral studio background, rear cameras visible, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/a7c27c1028de389bfa10.webp" alt="Clean Samsung Galaxy S22 smartphone in soft green on a warm neutral studio background, rear cameras visible"><img data-photo-redo loading="lazy" data-photo="Clean silver HP EliteBook business laptop open on a simple warm beige desk, soft daylight, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/177daa963d3c7a0d1b3b.webp" alt="Clean silver HP EliteBook business laptop open on a simple warm beige desk, realistic premium used-device product photo,"></div>
+        <div class="hero-photo"><img loading="lazy" data-photo="A premium editorial product photograph of a used but pristine iPhone 13 in midnight dark colour, standing upright on a sculptural pale sage green pedestal, soft warm cream studio background, elegant s" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/fa37001b1163a3c08957.webp" alt="A premium editorial product photograph of a used but pristine iPhone 13 in midnight dark colour, standing upright on a s"></div>
+        <div hidden aria-hidden="true"><img loading="lazy" data-photo="Clean pre-owned iPhone 13 in midnight colour on a warm neutral studio surface, dual rear cameras visible, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/501146d2580e839643de.webp" alt="Clean pre-owned iPhone 13 in midnight colour on a warm neutral studio surface, dual rear cameras visible"><img loading="lazy" data-photo="Slim silver MacBook Air M1 laptop open at a three-quarter angle on a warm cream desk, soft daylight, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/52c235716303af8a9577.webp" alt="Slim silver MacBook Air M1 laptop open at a three-quarter angle on a warm cream desk, soft daylight"><img loading="lazy" data-photo="Clean Samsung Galaxy S22 smartphone in soft green on a warm neutral studio background, rear cameras visible, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/a7c27c1028de389bfa10.webp" alt="Clean Samsung Galaxy S22 smartphone in soft green on a warm neutral studio background, rear cameras visible"><img data-photo-redo loading="lazy" data-photo="Clean silver HP EliteBook business laptop open on a simple warm beige desk, soft daylight, no people or text" src="https://ubaay8t0ojkowm9p.public.blob.vercel-storage.com/products/generated/177daa963d3c7a0d1b3b.webp" alt="Clean silver HP EliteBook business laptop open on a simple warm beige desk, realistic premium used-device product photo,"></div>
         <div class="float-card float-verified"><span class="round-icon" data-icon="shield"></span><div><strong>Seller verified</strong><small>ID & phone checked</small></div><span class="check">✓</span></div>
         <div class="float-card float-payment"><span class="round-icon" data-icon="lock"></span><div><strong>Payment protected</strong><small>Released only when you confirm</small></div></div>
         <div class="hero-price"><small>FEATURED FIND</small><strong>iPhone 13 · 128GB</strong><span>₦485,000</span></div>
@@ -83,6 +86,7 @@
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#/" data-mobile="home"><span data-icon="home"></span>Home</a><a href="#/browse" data-mobile="browse"><span data-icon="search"></span>Explore</a><a href="#/sell" class="mobile-sell"><span data-icon="plus"></span>Sell</a><a href="#/requests" data-mobile="requests"><span data-icon="request"></span>Requests</a><a href="#/dashboard" data-mobile="account"><span data-icon="user"></span>Account</a></nav>
   <div id="modal" class="modal" hidden></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="/__tao1/ai.js"></script><script src="data.js"></script><script src="api.js"></script><script src="ui.js"></script><script src="home.js"></script><script src="marketplace.js"></script><script src="account.js"></script><script src="app.js"></script>
+<script src="hero-fx.js"></script>
 <script src="vendor/kitforms/formwire.js" data-form="contact" data-reveal defer></script>
 <script data-tao1-errtext>/* kitforms/errtext.js (kits3 11-19, harness4 01:06: a built site's sign-up showed '[object Object]' in red after a 503). Whatever code printed it (a kit, or a page the writer wrote that puts an error OBJECT into the page), a visitor never reads '[object Object]': it becomes one plain sentence. Text nodes + alert() only; nothing else is touched. */
 (function () {
