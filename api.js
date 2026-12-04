@@ -6,8 +6,11 @@ window.Revora = (() => {
   const uid = kind => `${kind}-${Date.now()}-${Math.random().toString(36).slice(2,7)}`;
 
   async function request(path, options = {}) {
-    const response = await fetch(path, {headers:{'Content-Type':'application/json',...(options.headers||{})},...options});
+    let response;
+    try { response = await fetch(path, {headers:{'Content-Type':'application/json',...(options.headers||{})},...options}); }
+    catch { const error = new Error('Cannot reach REVORA right now. Check your connection and try again.'); error.status = 0; throw error; }
     const data = await response.json().catch(() => ({}));
+    if (!response.ok && [404, 502, 503, 504].includes(response.status) && !data.error) { const error = new Error('The REVORA sign-in service is not available right now. Please try again shortly.'); error.status = response.status; throw error; }
     if (!response.ok) { const e0 = data.error; const error = new Error((e0 && e0.message) || (typeof e0 === 'string' && e0) || data.message || 'Something went wrong. Please try again.'); error.status = response.status; throw error; }
     return data;
   }
