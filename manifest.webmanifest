@@ -1,0 +1,9 @@
+{
+  "name": "REVORA — Good devices. New beginnings.",
+  "short_name": "REVORA",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f6f0",
+  "theme_color": "#173f35",
+  "description": "Igbo-Ora's trusted marketplace for verified pre-loved devices."
+}

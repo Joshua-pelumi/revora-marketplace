@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+
+[application]
+key = "app_0481ef96deff822761e7b9c3f84f8091"
+root = "."
+kind = "web"
+
+[build]
+provider = "railpack"
+compatibility_profile = "railpack-0.37.0"
+config = ".mscomputer/railpack.json"
+plan = ".mscomputer/railpack-plan.json"
+info = ".mscomputer/railpack-info.json"
