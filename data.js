@@ -1,5 +1,8 @@
 window.REVORA_DATA = {
-  categories: ['Phones', 'Laptops', 'Tablets'],
+  // Broad categories a seller can choose. "Others" lets them type their own kind of item.
+  categories: ['Phones', 'Laptops', 'Tablets', 'TVs & audio', 'Home appliances', 'Kitchenware', 'Furniture', 'Fashion & accessories', 'Others'],
+  // Only these categories ask for IMEI / serial number, battery health and storage.
+  deviceCategories: ['Phones', 'Laptops', 'Tablets'],
   listings: [
     {id:'RV-1013',title:'iPhone 13 · 128GB',category:'Phones',brand:'Apple',price:485000,condition:'Excellent',location:'Igbo-Ora',image:'images/iphone-13.webp',seller:'Kikelomo A.',sellerId:'seller-kiki',rating:4.9,reviews:18,verified:true,original:true,inspected:true,createdAt:'2026-12-01T09:00:00Z',description:'A carefully used iPhone 13 in excellent condition. The screen and body are clean, Face ID works perfectly, and all cameras are clear. Comes with a compatible charging cable and a protective case.',battery:'89%',storage:'128GB',serial:'IMEI checked',video:'Power-on video available',posted:'2 days ago',demo:true},
     {id:'RV-1014',title:'MacBook Air M1 · 256GB',category:'Laptops',brand:'Apple',price:685000,condition:'Excellent',location:'Igbo-Ora',image:'images/macbook-air.webp',seller:'Tunde O.',sellerId:'seller-tunde',rating:5,reviews:11,verified:true,original:true,inspected:true,createdAt:'2026-11-30T12:00:00Z',description:'Clean MacBook Air M1, ideal for work, school and creative tasks. Battery cycle count is 116. Keyboard, trackpad, speakers, webcam and all ports have been checked. Includes the original charger.',battery:'92%',storage:'256GB',serial:'Serial checked',video:'Power-on video available',posted:'3 days ago',demo:true},
@@ -11,5 +14,8 @@ window.REVORA_DATA = {
     {id:'REQ-202',title:'Samsung Galaxy S21 or S22',budget:380000,category:'Phones',condition:'Good condition',details:'Needs a clean screen, working fingerprint sensor and no blacklisted IMEI. Battery should still be dependable.',name:'Ibrahim',location:'Igbo-Ora',createdAt:'2026-12-01T15:00:00Z',matches:1,demo:true}
   ]
 };
+window.isDeviceCategory = c => REVORA_DATA.deviceCategories.includes(c);
+window.categoryLabel = item => item.category === 'Others' && item.kind ? `Others · ${item.kind}` : (item.category || '');
+window.categoryOptions = (selected = '') => REVORA_DATA.categories.map(c => `<option${c === selected ? ' selected' : ''}>${esc(c)}</option>`).join('');
 window.money = value => '₦' + Number(value || 0).toLocaleString('en-NG');
 window.esc = value => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));

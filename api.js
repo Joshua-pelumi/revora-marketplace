@@ -28,31 +28,43 @@ window.Revora = (() => {
     return state.user;
   }
   function localCollection(name) { return read(name, []); }
+  // The database stores field names in lower case (listingid); the page uses camelCase (listingId).
+  const READONLY = ['id','createdAt','verified','inspected','verificationStatus','mine','sellerId','photos'];
+  function toServer(values){const o={};for(const [k,v] of Object.entries(values||{})){if(READONLY.includes(k)||v===undefined)continue;o[k.toLowerCase()]=v;}return o;}
+  const CAMEL={listingid:'listingId',sellerid:'sellerId',conversationid:'conversationId',lastmessage:'lastMessage',lastmessageat:'lastMessageAt',paymentstatus:'paymentStatus',commissionrate:'commissionRate',handoverat:'handoverAt',handoverdeadline:'handoverDeadline',completedat:'completedAt',verificationstatus:'verificationStatus',orderid:'orderId',safetywarning:'safetyWarning',phoneconfirmed:'phoneConfirmed',idconfirmed:'idConfirmed',selfieconfirmed:'selfieConfirmed',photocount:'photoCount',created_at:'createdAt',updated_at:'updatedAt'};
+  function fromServer(row){if(!row||typeof row!=='object')return row;const o={};for(const [k,v] of Object.entries(row))o[CAMEL[k]||k]=v;if(o.id!=null)o.id=String(o.id);return o;}
+  const itemsOf=data=>(data.items||data.rows||data.data||(Array.isArray(data)?data:[]));
   async function collection(name) {
     if (state.remote && state.user) {
       try {
-        const data = await request(`/api/revora/${name}`);
-        const items = data.items || data.rows || data.data || (Array.isArray(data) ? data : []);
+        const data = await request(`/api/${name}?page_size=100`);
+        const items = itemsOf(data).map(fromServer);
         write(name, items); return items;
       } catch (error) {
         if (error.status === 401) { state.user = null; write('user', null); throw error; }
-        console.warn('Using saved offline activity');
+        console.warn('Using saved offline activity', error);
       }
     }
     return localCollection(name);
   }
   async function create(name, values) {
-    const row = {...values,id:values.id||uid(name.slice(0,3)),createdAt:new Date().toISOString()};
     if (state.remote && state.user) {
-      try { const saved = await request(`/api/revora/${name}`,{method:'POST',body:JSON.stringify(row)}); return saved.item || saved.row || saved; }
-      catch (error) { if (error.status === 401) { state.user=null; throw error; } }
+      // Saved to the database so it appears on every device signed in to this account.
+      const saved = await request(`/api/${name}`,{method:'POST',body:JSON.stringify(toServer(values))});
+      return fromServer(saved.item || saved);
     }
+    if (state.remote) {
+      // Signed out: the server decides (a guest may post a request; listings and orders need an account).
+      const saved = await request(`/api/${name}`,{method:'POST',body:JSON.stringify(toServer(values))});
+      return fromServer(saved.item || saved);
+    }
+    const row = {...values,id:values.id||uid(name.slice(0,3)),createdAt:new Date().toISOString()};
     const rows = localCollection(name); rows.unshift(row); write(name,rows); return row;
   }
   async function update(name, id, values) {
     if (state.remote && state.user) {
-      try { return await request(`/api/revora/${name}/${id}`,{method:'PATCH',body:JSON.stringify(values)}); }
-      catch (error) { if (error.status === 401) throw error; }
+      const saved = await request(`/api/${name}/${id}`,{method:'PATCH',body:JSON.stringify(toServer(values))});
+      return fromServer(saved.item || saved);
     }
     const rows = localCollection(name); const index = rows.findIndex(r=>r.id===id);
     if(index>=0){rows[index]={...rows[index],...values};write(name,rows);return rows[index];}
@@ -91,7 +103,17 @@ window.Revora = (() => {
   function requireAuth(){if(!state.user){sessionStorage.setItem('revora_return',location.hash);location.hash='#/auth';return false;}return true;}
   function savedIds(){return read('saved',[])}
   function toggleSaved(id){const ids=savedIds();const exists=ids.includes(id);write('saved',exists?ids.filter(x=>x!==id):[...ids,id]);return !exists;}
-  async function listings(){const own=await collection('listings');return [...own.filter(x=>x.status==='published'||!x.status),...REVORA_DATA.listings.filter(d=>!own.some(x=>x.id===d.id))];}
+  // Shared catalogue: every published listing from every seller, from the database (not this browser).
+  async function marketListings(){
+    try{const data=await request('/api/market/listings');return itemsOf(data);}
+    catch(error){console.warn('Could not load listings',error);return [];}
+  }
+  async function listings(){const live=await marketListings();return [...live.filter(x=>x.status==='published'||!x.status),...REVORA_DATA.listings];}
+  async function myListings(){return (await marketListings()).filter(x=>x.mine);}
+  async function listing(id){
+    const demo=REVORA_DATA.listings.find(x=>x.id===id);if(demo)return {...demo,photos:demo.photos||[demo.image]};
+    try{const data=await request(`/api/market/listings/${encodeURIComponent(id)}`);return data.item||null;}catch{return null;}
+  }
   async function requests(){const own=await collection('requests');return [...own.filter(x=>x.status==='published'||!x.status),...REVORA_DATA.requests.filter(d=>!own.some(x=>x.id===d.id))];}
-  return {state,init,request,collection,create,update,register,login,logout,requireAuth,savedIds,toggleSaved,listings,requests,read,write,uid};
+  return {state,init,request,collection,create,update,register,login,logout,requireAuth,savedIds,toggleSaved,listings,myListings,listing,requests,read,write,uid};
 })();

@@ -24,6 +24,10 @@
 .big-shield span > * { min-width: 0; }
 .trust-detail-grid > * { min-width: 0; }
 .modal > * { min-width: 0; }
+.photo-slots > * { min-width: 0; }
+.camera-sheet > * { min-width: 0; }
+.camera-stage > * { min-width: 0; }
+.gallery-thumbs > * { min-width: 0; }
 .brand-mark > * { min-width: 0; }
 .icon-button > * { min-width: 0; }
 .icon-button b > * { min-width: 0; }
@@ -51,6 +55,7 @@
 .conversation-list { max-width: 100%; min-width: 0; }
 .chat-messages { max-width: 100%; min-width: 0; }
 .modal-card { max-width: 100%; min-width: 0; }
+.camera-card { max-width: 100%; min-width: 0; }
 @media(max-width:1050px) {
   .hero { grid-template-columns: 1fr 1fr !important; }
   .product-grid { grid-template-columns: repeat(3,1fr) !important; }

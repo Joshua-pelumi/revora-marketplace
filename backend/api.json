@@ -5,7 +5,13 @@
       "email": "demo@revora.ng",
       "password": "Revora2026!",
       "name": "Demo User"
-    }
+    },
+    "required": false,
+    "roles": [
+      "admin",
+      "member"
+    ],
+    "default_role": "member"
   },
   "public": {
     "title": "REVORA",
@@ -28,6 +34,11 @@
           "name": "category",
           "type": "string",
           "max": 40
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "max": 60
         },
         {
           "name": "price",
@@ -111,8 +122,103 @@
           "name": "status",
           "type": "string",
           "max": 20
+        },
+        {
+          "name": "photocount",
+          "type": "int",
+          "min": 0,
+          "max": 4
         }
-      ]
+      ],
+      "all_rows": [
+        "member"
+      ],
+      "public_read": true,
+      "public_when": {
+        "field": "status",
+        "equals": "published"
+      },
+      "access": {
+        "list": [
+          "member",
+          "admin"
+        ],
+        "read": [
+          "member",
+          "admin"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner",
+          "admin"
+        ],
+        "delete": [
+          "owner",
+          "admin"
+        ]
+      }
+    },
+    {
+      "name": "photos",
+      "label_one": "photo",
+      "label_many": "photos",
+      "owner_scoped": true,
+      "all_rows": [
+        "member"
+      ],
+      "public_read": true,
+      "fields": [
+        {
+          "name": "listingid",
+          "type": "string",
+          "required": true,
+          "max": 80
+        },
+        {
+          "name": "position",
+          "type": "int",
+          "min": 0,
+          "max": 3
+        },
+        {
+          "name": "data",
+          "type": "text",
+          "required": true,
+          "max": 900000
+        }
+      ],
+      "list": {
+        "filters": [
+          "listingid"
+        ],
+        "sort": "position",
+        "page_size": 4
+      },
+      "access": {
+        "list": [
+          "member",
+          "admin"
+        ],
+        "read": [
+          "member",
+          "admin"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner",
+          "admin"
+        ],
+        "delete": [
+          "owner",
+          "admin"
+        ]
+      }
     },
     {
       "name": "requests",
@@ -150,8 +256,42 @@
           "name": "status",
           "type": "string",
           "max": 20
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "max": 80
+        },
+        {
+          "name": "phone",
+          "type": "string",
+          "max": 30
+        },
+        {
+          "name": "email",
+          "type": "email",
+          "max": 120
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "public",
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "orders",
@@ -215,7 +355,25 @@
           "name": "completedat",
           "type": "datetime"
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "conversations",
@@ -257,7 +415,25 @@
           "name": "lastmessageat",
           "type": "datetime"
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "messages",
@@ -284,7 +460,25 @@
           "name": "safetywarning",
           "type": "bool"
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "disputes",
@@ -317,7 +511,25 @@
           "type": "string",
           "max": 30
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "verifications",
@@ -342,7 +554,25 @@
           "name": "selfieconfirmed",
           "type": "bool"
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     },
     {
       "name": "reviews",
@@ -381,7 +611,25 @@
           "type": "string",
           "max": 20
         }
-      ]
+      ],
+      "access": {
+        "list": [
+          "owner"
+        ],
+        "read": [
+          "owner"
+        ],
+        "create": [
+          "member",
+          "admin"
+        ],
+        "update": [
+          "owner"
+        ],
+        "delete": [
+          "owner"
+        ]
+      }
     }
   ]
 }

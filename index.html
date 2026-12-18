@@ -1,7 +1,15 @@
 <!doctype html>
 <html lang="en">
 <head>
-                                <meta charset="UTF-8">
+  <script>/* kititem.js (kits3 11-20): a write answer { item } also carries the item's fields at the top level. */
+(function(){var W=window;if(W.__tao1ItemFlat||!W.fetch)return;W.__tao1ItemFlat=1;var of=W.fetch;
+W.fetch=function(i,o){var u=typeof i==='string'?i:(i&&i.url)||'',m=String((o&&o.method)||(i&&i.method)||'GET').toUpperCase(),p=of.apply(this,arguments);
+if(!/^(POST|PUT|PATCH)$/.test(m)||!/\/api\//.test(u)||/\/api\/auth\//.test(u)||/__tao1\//.test(u))return p;
+return p.then(function(r){if(!r||!r.ok||!/json/i.test(r.headers.get('content-type')||''))return r;
+var c=r.clone();return c.json().then(function(b){if(!b||typeof b!=='object'||Array.isArray(b)||!b.item||typeof b.item!=='object'||b.id!==undefined)return r;
+var flat=Object.assign({},b.item,b);return new Response(JSON.stringify(flat),{status:r.status,statusText:r.statusText,headers:r.headers})},function(){return r})})}})();
+</script>
+                                  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#173f35">
   <meta name="description" content="REVORA is Igbo-Ora's trusted marketplace for verified pre-loved phones and laptops, with protected payments and local inspection.">
@@ -85,7 +93,7 @@
   <footer class="site-footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/"><span class="brand-mark">R</span><span>REVORA</span></a><p>Good devices. New beginnings.<br>Igbo-Ora's trusted pre-loved marketplace.</p></div><div><strong>Marketplace</strong><a href="#/browse">Buy a device</a><a href="#/sell">Sell a device</a><a href="#/requests">Request board</a></div><div><strong>Trust & support</strong><a href="#/trust">How protection works</a><a href="#/trust?tab=safety">Safety centre</a><a href="#/legal">Terms & privacy</a></div><div class="footer-cta"><strong>Have a device to sell?</strong><p>Give it a new beginning.</p><a class="button button-accent" href="#/sell">List your device <span data-icon="arrow"></span></a></div></div><div class="footer-bottom"><span>© 2026 REVORA. Built for Ibarapa.</span><span>Currently available in Igbo-Ora, Nigeria.</span></div></footer>
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#/" data-mobile="home"><span data-icon="home"></span>Home</a><a href="#/browse" data-mobile="browse"><span data-icon="search"></span>Explore</a><a href="#/sell" class="mobile-sell"><span data-icon="plus"></span>Sell</a><a href="#/requests" data-mobile="requests"><span data-icon="request"></span>Requests</a><a href="#/dashboard" data-mobile="account"><span data-icon="user"></span>Account</a></nav>
   <div id="modal" class="modal" hidden></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/__tao1/ai.js"></script><script src="data.js"></script><script src="api.js"></script><script src="ui.js"></script><script src="home.js"></script><script src="marketplace.js"></script><script src="account.js"></script><script src="app.js"></script>
+  <script src="/__tao1/ai.js"></script><script src="data.js"></script><script src="api.js"></script><script src="ui.js"></script><script src="camera.js"></script><script src="home.js"></script><script src="marketplace.js"></script><script src="account.js"></script><script src="app.js"></script>
 <script src="hero-fx.js"></script>
 <script src="vendor/kitforms/formwire.js" data-form="contact" data-reveal defer></script>
 <script data-tao1-errtext>/* kitforms/errtext.js (kits3 11-19, harness4 01:06: a built site's sign-up showed '[object Object]' in red after a 503). Whatever code printed it (a kit, or a page the writer wrote that puts an error OBJECT into the page), a visitor never reads '[object Object]': it becomes one plain sentence. Text nodes + alert() only; nothing else is touched. */

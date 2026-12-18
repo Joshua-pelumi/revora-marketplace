@@ -1,34 +1,54 @@
-export default ({ api, json, fail, readBody, currentUserAsync }) => async (req, res, url) => {
-  if (!url.pathname.startsWith('/api/revora/')) return false;
-  const user = await currentUserAsync(req);
-  if (!user) return fail(res, 401, 'Please sign in to continue.');
-  const parts = url.pathname.split('/').filter(Boolean);
-  const resource = parts[2];
-  const allowed = ['listings','requests','orders','conversations','messages','disputes','verifications','reviews'];
-  if (!allowed.includes(resource) || !api.resources[resource]) return fail(res, 404, 'Unknown marketplace resource.');
-  if (req.method === 'POST') {
-    const body = await readBody(req);
-    for (const key of ['password','pin','bvn','nin','serialPrivate']) {
-      if (key in body) return fail(res, 400, `${key} must be submitted only through its secure verification flow.`);
-    }
-    if (resource === 'messages') {
-      const text = String(body.text || '');
-      if (/\b\d{11}\b/.test(text)) return fail(res, 400, 'Do not send an 11-digit identity number in chat.');
-      body.safetyWarning = /whatsapp|pay (outside|direct)|bank transfer|my account number|0[789][01]\d{8}/i.test(text);
-    }
-    if (resource === 'listings') {
-      if (!['Phones','Laptops','Tablets'].includes(body.category)) return fail(res, 400, 'Choose a supported device category.');
-      if (!(Number(body.price) >= 1000)) return fail(res, 400, 'Enter a valid asking price.');
-      body.location = 'Igbo-Ora';
-      body.verified = false; body.original = false; body.inspected = false;
-      body.verificationStatus = 'pending';
-    }
-    if (resource === 'orders') {
-      body.paymentStatus = 'preview_not_charged';
-      body.commissionRate = 0.07;
-    }
-    if (resource === 'reviews' && !body.orderId) return fail(res, 400, 'A completed order is required for a review.');
-    req.revoraBody = body;
+// REVORA marketplace routes.
+// The shared catalogue lives here so that EVERY account (and signed-out visitors) sees the same
+// published listings from the database, on any device. Writes (create a listing, add photos,
+// delist) go through the platform's own /api/listings and /api/photos routes, which enforce the
+// access rules in api.json (only the owner can change or delist their listing).
+const camel = {
+  sellerid: 'sellerId', verificationstatus: 'verificationStatus', photocount: 'photoCount',
+  created_at: 'createdAt', updated_at: 'updatedAt'
+};
+const BOOLS = ['verified', 'original', 'inspected'];
+
+function shape (row, me) {
+  const o = {};
+  for (const [k, v] of Object.entries(row)) {
+    if (k === 'owner_id') continue;
+    o[camel[k] || k] = BOOLS.includes(k) ? Boolean(v) : v;
   }
-  return false;
+  o.id = String(row.id);
+  // The seller is ALWAYS the account that created the row (never a value the page sent).
+  o.sellerId = row.owner_id == null ? 'revora' : `u${row.owner_id}`;
+  o.mine = Boolean(me && row.owner_id != null && Number(row.owner_id) === Number(me.id));
+  o.photoCount = Number(row.photocount) || (row.image ? 1 : 0);
+  o.rating = row.rating == null ? null : Number(row.rating);
+  o.price = Number(row.price) || 0;
+  return o;
+}
+
+export default ({ store, json, fail, currentUserAsync }) => async (req, res, url) => {
+  const p = url.pathname;
+  if (p !== '/api/market' && !p.startsWith('/api/market/')) return false;
+  if (req.method !== 'GET') return fail(res, 405, 'method_not_allowed', 'The marketplace catalogue is read-only here: list an item with POST /api/listings');
+  const me = await currentUserAsync(req).catch(() => null);
+
+  // GET /api/market/listings -> every published listing + the caller's own (any status)
+  if (p === '/api/market' || p === '/api/market/listings') {
+    const rows = me
+      ? await store.all("SELECT * FROM listings WHERE status = 'published' OR status IS NULL OR owner_id = ? ORDER BY id DESC LIMIT 300", [me.id])
+      : await store.all("SELECT * FROM listings WHERE status = 'published' ORDER BY id DESC LIMIT 300", []);
+    return json(res, 200, { items: rows.map((r) => shape(r, me)) });
+  }
+
+  // GET /api/market/listings/:id -> one listing with all its photos (up to 4)
+  const m = p.match(/^\/api\/market\/listings\/(\d+)$/);
+  if (m) {
+    const row = await store.get('SELECT * FROM listings WHERE id = ?', [Number(m[1])]);
+    if (!row || (row.status && row.status !== 'published' && !(me && Number(row.owner_id) === Number(me.id)))) return fail(res, 404, 'not_found', 'This item is no longer listed');
+    const photos = await store.all('SELECT data FROM photos WHERE listingid = ? AND owner_id = ? ORDER BY position ASC, id ASC LIMIT 4', [String(row.id), row.owner_id]);
+    const item = shape(row, me);
+    item.photos = photos.map((x) => x.data).filter(Boolean);
+    if (!item.photos.length && item.image) item.photos = [item.image];
+    return json(res, 200, { item });
+  }
+  return fail(res, 404, 'not_found', 'No such marketplace route');
 };
