@@ -1,4 +1,24 @@
 /* kitguard: generated from this page's own css; do not edit */
+.ai-section > * { min-width: 0; }
+.ai-steps > * { min-width: 0; }
+.ai-steps b > * { min-width: 0; }
+.phone-stage > * { min-width: 0; }
+.pd-item > * { min-width: 0; }
+.pd-input .pd-send > * { min-width: 0; }
+.planner-layout > * { min-width: 0; }
+.plan-orb > * { min-width: 0; }
+.plan-thinking ul > * { min-width: 0; }
+.plan-picks > * { min-width: 0; }
+.plan-pick > * { min-width: 0; }
+.plan-pick img > * { min-width: 0; }
+.plan-ph > * { min-width: 0; }
+.plan-price > * { min-width: 0; }
+.plan-total > * { min-width: 0; }
+.plan-tips ul > * { min-width: 0; }
+.pay-methods > * { min-width: 0; }
+.pay-method > * { min-width: 0; }
+.pay-ico > * { min-width: 0; }
+.pay-badge > * { min-width: 0; }
 .search-panel > * { min-width: 0; }
 .field > * { min-width: 0; }
 .field-row > * { min-width: 0; }
@@ -56,6 +76,14 @@
 .chat-messages { max-width: 100%; min-width: 0; }
 .modal-card { max-width: 100%; min-width: 0; }
 .camera-card { max-width: 100%; min-width: 0; }
+@media (max-width:900px) {
+  .ai-section { grid-template-columns: 1fr !important; }
+  .planner-layout { grid-template-columns: 1fr !important; }
+}
+@media (max-width:560px) {
+  .plan-pick { grid-template-columns: 56px 1fr !important; }
+  .plan-total { grid-template-columns: 1fr 1fr !important; }
+}
 @media(max-width:1050px) {
   .hero { grid-template-columns: 1fr 1fr !important; }
   .product-grid { grid-template-columns: repeat(3,1fr) !important; }

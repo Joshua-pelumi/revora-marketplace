@@ -11,7 +11,9 @@
     '/dashboard':Account.dashboard,
     '/account':()=>{location.replace(Revora.state.user?'#/dashboard':'#/auth');},
     '/trust':Account.trust,
-    '/legal':Account.legal
+    '/legal':Account.legal,
+    '/planner':Planner.page,
+    '/pay':Checkout.result
   };
   async function route(){
     UI.closeModal();window.scrollTo(0,0);

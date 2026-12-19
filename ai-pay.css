@@ -1,0 +1,122 @@
+/* REVORA AI planner, phone demo and payments. Uses the site's tokens (styles.css :root). */
+
+/* ---------- Home: AI planner section with the phone demo ---------- */
+.ai-section{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,90px);align-items:center;background:var(--forest);color:#fff;border-radius:28px;padding:clamp(40px,6vw,80px);margin-top:24px}
+.ai-section .eyebrow{color:var(--mint)}
+.ai-section h2{font-family:var(--display);font-size:clamp(30px,4vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 18px}
+.ai-section h2 em{font-style:normal;color:var(--mint)}
+.ai-section>div>p{font-size:16px;line-height:1.65;color:#dfe8e2;max-width:52ch;margin:0 0 26px}
+.ai-steps{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:14px}
+.ai-steps li{display:flex;gap:14px;align-items:flex-start;font-size:15px;line-height:1.5;color:#f1f5ef}
+.ai-steps b{font-family:var(--display);color:var(--forest-2);background:var(--mint);border-radius:8px;min-width:32px;height:32px;display:grid;place-items:center;font-size:13px}
+.ai-steps strong{display:block;color:#fff}
+.ai-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ai-cta small{font-size:14px;color:#cfdcd4}
+
+.phone-stage{position:relative;display:grid;justify-items:center;gap:14px}
+.phone-stage::before{content:"";position:absolute;inset:8% 6%;background:radial-gradient(circle,rgba(217,243,106,.35),transparent 65%);filter:blur(10px)}
+.phone{position:relative;width:min(320px,100%);aspect-ratio:9/18.5;background:#0b1512;border-radius:44px;padding:12px;box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 0 0 2px #2b3b35}
+.phone-notch{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:92px;height:24px;background:#0b1512;border-radius:20px;z-index:2}
+.phone-screen{height:100%;background:var(--cream);border-radius:34px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink)}
+.pd-top{padding:52px 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:#fff}
+.pd-top .brand-mark{width:30px;height:30px;font-size:14px}
+.pd-top strong{font-family:var(--display);font-size:15px;display:block}
+.pd-top small{font-size:12px;color:var(--muted)}
+.pd-chat{flex:1;overflow:hidden;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.pd-msg{max-width:86%;padding:10px 12px;border-radius:16px;font-size:13px;line-height:1.4}
+.pd-msg.me{align-self:flex-end;background:var(--forest);color:#fff;border-bottom-right-radius:4px}
+.pd-msg.ai{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+.pd-ai{display:block;font-size:11px;font-weight:800;letter-spacing:.06em;color:#3d6b4f;margin-bottom:3px}
+.pd-item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:7px 10px 7px 7px}
+.pd-item img{width:44px;height:44px;object-fit:cover;border-radius:10px;background:var(--soft)}
+.pd-item b{display:block;font-size:12.5px;line-height:1.25}
+.pd-item small{font-size:11.5px;color:var(--muted)}
+.pd-item em{font-style:normal;font-weight:800;font-size:12.5px;color:var(--forest)}
+.pd-total{display:flex;justify-content:space-between;background:var(--mint);color:var(--forest-2);border-radius:12px;padding:9px 12px;font-size:12.5px}
+.pd-pay{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}
+.pd-pay i{font-style:normal;font-weight:700;color:var(--forest);background:#fff;border:1px solid var(--line);border-radius:30px;padding:4px 10px}
+.pd-input{margin:0 12px 16px;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 8px 8px 14px;min-height:44px}
+.pd-input span{flex:1;font-size:13px;min-height:1.2em;white-space:nowrap;overflow:hidden}
+.pd-input span:empty::before{content:"Ask REVORA AI…";color:var(--muted)}
+.pd-input span::after{content:"";display:inline-block;width:1px;height:14px;background:var(--forest);margin-left:1px;vertical-align:-2px;animation:pd-caret 1s steps(1) infinite}
+.pd-input .pd-send{width:30px;height:30px;border-radius:50%;background:var(--forest);color:#fff;display:grid;place-items:center;transition:transform .2s}
+.pd-input .pd-send .svg-icon{width:14px;height:14px}
+#ai-demo.sent .pd-send{transform:scale(.85)}
+.phone-stage .demo-tag{position:relative;color:#dfe8e2;border-color:#ffffff55;font-size:11px}
+.pop{animation:pd-pop .35s ease-out both}
+@keyframes pd-pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pd-caret{50%{opacity:0}}
+.typing{display:inline-flex;gap:4px;padding:3px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#6f8f7b;animation:pd-dot 1s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes pd-dot{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.pop,.typing i,.pd-input span::after{animation:none}}
+
+/* ---------- #/planner page ---------- */
+.planner-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px);align-items:start}
+.planner-form h2{font-family:var(--display);font-size:22px;margin:0 0 18px}
+.planner-form textarea{min-height:110px}
+.planner-ideas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.planner-ideas .chip{font-size:14px;min-height:40px;color:var(--ink);cursor:pointer}
+.planner-ideas .chip:hover{border-color:var(--forest)}
+.planner-small{font-size:14px;color:var(--muted);line-height:1.55;margin:14px 0 0}
+.plan-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,3vw,34px)}
+.plan-card h3{font-family:var(--display);font-size:22px;margin:6px 0 10px}
+.plan-card p{font-size:15px;line-height:1.6;color:#3f4b45}
+.plan-idle{text-align:center;padding:56px 28px;background:var(--cream)}
+.plan-orb{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--forest);color:var(--mint);font-size:24px}
+.plan-thinking ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.plan-thinking li{font-size:15px;color:#3f4b45;padding-left:22px;position:relative;animation:pd-pop .4s both}
+.plan-thinking li:nth-child(2){animation-delay:.6s}.plan-thinking li:nth-child(3){animation-delay:1.2s}
+.plan-thinking li::before{content:"✓";position:absolute;left:0;color:#3d6b4f;font-weight:800}
+.plan-head .demo-tag{font-size:11px}
+.plan-picks{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.plan-pick{display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px}
+.plan-pick img,.plan-ph{width:72px;height:72px;border-radius:12px;object-fit:cover;background:var(--soft);display:grid;place-items:center}
+.plan-pick strong{font-size:16px;display:block}
+.plan-pick small{font-size:14px;color:var(--muted)}
+.plan-pick p{margin:6px 0 0;font-size:14px}
+.sample-flag{font-weight:700;color:#7a5a1d}
+.plan-price{text-align:right;display:grid;gap:6px;justify-items:end}
+.plan-price b{font-family:var(--display);font-size:17px;color:var(--forest)}
+.plan-price .text-link{font-size:14px;min-height:44px;display:inline-flex;align-items:center;gap:6px}
+.plan-total{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px}
+.plan-total div{background:var(--cream);border-radius:12px;padding:14px}
+.plan-total dt{font-family:var(--display);font-weight:800;font-size:20px;color:var(--forest)}
+.plan-total dd{margin:2px 0 0;font-size:14px;color:var(--muted)}
+.plan-tips{background:#eef1e6;border-radius:12px;padding:16px 18px}
+.plan-tips strong{font-size:15px}
+.plan-tips ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.55}
+.plan-error{border-color:#e7c3b9}
+
+/* ---------- Checkout ---------- */
+.pay-methods{border:0;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.pay-methods legend{font-weight:700;font-size:15px;margin-bottom:10px}
+.pay-method{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:56px}
+.pay-method:has(input:checked){border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest);background:#f6f8f1}
+.pay-method input{width:18px;height:18px;min-height:0;accent-color:var(--forest);margin:0}
+.pay-ico{width:36px;height:36px;border-radius:10px;background:var(--cream);display:grid;place-items:center;color:var(--forest)}
+.pay-method strong{display:block;font-size:14.5px}
+.pay-method small{font-size:13px;color:var(--muted)}
+.not-live{color:#8a4b14;font-weight:700}
+.pay-result{max-width:720px}
+.pay-card{position:relative}
+.pay-card .page-title{margin:4px 0 12px}
+.pay-badge{width:52px;height:52px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--forest);margin-bottom:14px}
+.pay-card.is-paid .pay-badge{background:var(--mint)}
+.order-pay{font-size:13px;color:var(--muted);margin:4px 0 0}
+
+@media (max-width:900px){
+  .ai-section{grid-template-columns:1fr;border-radius:22px;margin-left:16px;margin-right:16px}
+  .planner-layout{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .ai-section{padding:36px 20px}
+  .ai-section>div>p{font-size:16px}
+  .phone{width:min(300px,100%)}
+  .plan-pick{grid-template-columns:56px 1fr;}
+  .plan-pick img,.plan-ph{width:56px;height:56px}
+  .plan-price{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;align-items:center;text-align:left}
+  .plan-total{grid-template-columns:1fr 1fr}
+  .plan-total div:last-child{display:none}
+}

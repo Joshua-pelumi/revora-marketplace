@@ -20,6 +20,7 @@ var flat=Object.assign({},b.item,b);return new Response(JSON.stringify(flat),{st
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="ai-pay.css">
   <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="hero-fx.css">
 <link rel="stylesheet" href="kitguard.css">
@@ -36,7 +37,7 @@ var flat=Object.assign({},b.item,b);return new Response(JSON.stringify(flat),{st
   <header class="site-header">
     <a class="brand" href="#/" aria-label="REVORA home"><span class="brand-mark">R</span><span>REVORA</span></a>
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="#/browse">Buy a device</a><a href="#/sell">Sell</a><a href="#/requests">Request board</a><a href="#/trust">How we protect you</a>
+      <a href="#/browse">Buy a device</a><a href="#/sell">Sell</a><a href="#/planner">AI planner</a><a href="#/requests">Request board</a><a href="#/trust">How we protect you</a>
     </nav>
     <div class="header-actions"><a class="icon-button message-link" href="#/messages" aria-label="Messages"><span data-icon="message"></span><b id="message-count" hidden></b></a><button class="button button-small button-ink" data-auth>Sign in</button><a class="avatar" href="#/dashboard" hidden aria-label="Your dashboard"></a></div>
   </header>
@@ -74,6 +75,32 @@ var flat=Object.assign({},b.item,b);return new Response(JSON.stringify(flat),{st
       <div id="featured-grid" class="product-grid" aria-live="polite"></div>
     </section>
 
+
+    <section class="section ai-section" data-sec="ai-planner" aria-labelledby="ai-title">
+      <div>
+        <div class="eyebrow"><span data-icon="spark"></span> NEW · REVORA AI PLANNER</div>
+        <h2 id="ai-title">Tell us your budget.<br><em>We'll plan the setup.</em></h2>
+        <p>Ask something like “How can I set up my workspace with ₦500,000?” REVORA AI picks the best mix from items listed on REVORA right now, explains each choice and shows what you have left.</p>
+        <ol class="ai-steps">
+          <li><b>01</b><span><strong>Say your budget and goal</strong>Workspace, school, business or content creation.</span></li>
+          <li><b>02</b><span><strong>AI plans from live listings</strong>Only items on REVORA, never over your budget.</span></li>
+          <li><b>03</b><span><strong>Pay safely</strong>Through Paystack, Flutterwave or crypto (NOWPayments) when switched on; until then your order is saved with a reference and nothing is charged.</span></li>
+        </ol>
+        <div class="ai-cta"><a class="button button-accent" href="#/planner">Plan my setup <span data-icon="arrow"></span></a><small>Free · no account needed</small></div>
+      </div>
+      <div class="phone-stage">
+        <div class="phone" id="ai-demo" role="img" aria-label="Animated demo: a buyer asks REVORA AI to set up a workspace with ₦500,000 and gets a laptop and phone plan with the total and payment options">
+          <div class="phone-notch"></div>
+          <div class="phone-screen" aria-hidden="true">
+            <div class="pd-top"><span class="brand-mark">R</span><div><strong>REVORA AI</strong><small>Plans from live listings</small></div></div>
+            <div class="pd-chat"></div>
+            <div class="pd-input"><span></span><i class="pd-send"><span data-icon="send"></span></i></div>
+          </div>
+        </div>
+        <span class="demo-tag">Animated demo · sample items and prices</span>
+      </div>
+    </section>
+
     <section class="trust-banner section">
       <div class="trust-intro"><div class="eyebrow light">THE REVORA STANDARD</div><h2>Less worrying.<br>More finding.</h2><p>We check the details that matter, so you can focus on finding the right device.</p><a href="#/trust" class="button button-light">See how REVORA protects you <span data-icon="arrow"></span></a></div>
       <div class="trust-steps">
@@ -90,10 +117,10 @@ var flat=Object.assign({},b.item,b);return new Response(JSON.stringify(flat),{st
 
     <section class="section local-section"><div><span class="local-icon" data-icon="pin"></span><div class="eyebrow">PROUDLY LOCAL</div><h2>Made for Ibarapa.<br>Starting in Igbo-Ora.</h2><p>We're building a trusted community, one town at a time. Local handovers, local technicians, and support that understands where you live.</p></div><div class="towns"><span class="active">Igbo-Ora <b>Live now</b></span><span>Idere <b>Soon</b></span><span>Eruwa <b>Soon</b></span><span>Lanlate <b>Soon</b></span><span>Igangan <b>Soon</b></span><span>Tapa <b>Soon</b></span><span>Aiyete <b>Soon</b></span></div></section>
   </main>
-  <footer class="site-footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/"><span class="brand-mark">R</span><span>REVORA</span></a><p>Good devices. New beginnings.<br>Igbo-Ora's trusted pre-loved marketplace.</p></div><div><strong>Marketplace</strong><a href="#/browse">Buy a device</a><a href="#/sell">Sell a device</a><a href="#/requests">Request board</a></div><div><strong>Trust & support</strong><a href="#/trust">How protection works</a><a href="#/trust?tab=safety">Safety centre</a><a href="#/legal">Terms & privacy</a></div><div class="footer-cta"><strong>Have a device to sell?</strong><p>Give it a new beginning.</p><a class="button button-accent" href="#/sell">List your device <span data-icon="arrow"></span></a></div></div><div class="footer-bottom"><span>© 2026 REVORA. Built for Ibarapa.</span><span>Currently available in Igbo-Ora, Nigeria.</span></div></footer>
+  <footer class="site-footer"><div class="footer-main"><div><a class="brand footer-brand" href="#/"><span class="brand-mark">R</span><span>REVORA</span></a><p>Good devices. New beginnings.<br>Igbo-Ora's trusted pre-loved marketplace.</p></div><div><strong>Marketplace</strong><a href="#/browse">Buy a device</a><a href="#/sell">Sell a device</a><a href="#/requests">Request board</a><a href="#/planner">AI planner</a></div><div><strong>Trust & support</strong><a href="#/trust">How protection works</a><a href="#/trust?tab=safety">Safety centre</a><a href="#/legal">Terms & privacy</a></div><div class="footer-cta"><strong>Have a device to sell?</strong><p>Give it a new beginning.</p><a class="button button-accent" href="#/sell">List your device <span data-icon="arrow"></span></a></div></div><div class="footer-bottom"><span>© 2026 REVORA. Built for Ibarapa.</span><span>Currently available in Igbo-Ora, Nigeria.</span></div></footer>
   <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#/" data-mobile="home"><span data-icon="home"></span>Home</a><a href="#/browse" data-mobile="browse"><span data-icon="search"></span>Explore</a><a href="#/sell" class="mobile-sell"><span data-icon="plus"></span>Sell</a><a href="#/requests" data-mobile="requests"><span data-icon="request"></span>Requests</a><a href="#/dashboard" data-mobile="account"><span data-icon="user"></span>Account</a></nav>
   <div id="modal" class="modal" hidden></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="/__tao1/ai.js"></script><script src="data.js"></script><script src="api.js"></script><script src="ui.js"></script><script src="camera.js"></script><script src="home.js"></script><script src="marketplace.js"></script><script src="account.js"></script><script src="app.js"></script>
+  <script src="/__tao1/ai.js"></script><script src="data.js"></script><script src="api.js"></script><script src="ui.js"></script><script src="camera.js"></script><script src="home.js"></script><script src="marketplace.js"></script><script src="account.js"></script><script src="ai-planner.js"></script><script src="checkout.js"></script><script src="app.js"></script>
 <script src="hero-fx.js"></script>
 <script src="vendor/kitforms/formwire.js" data-form="contact" data-reveal defer></script>
 <script data-tao1-errtext>/* kitforms/errtext.js (kits3 11-19, harness4 01:06: a built site's sign-up showed '[object Object]' in red after a 503). Whatever code printed it (a kit, or a page the writer wrote that puts an error OBJECT into the page), a visitor never reads '[object Object]': it becomes one plain sentence. Text nodes + alert() only; nothing else is touched. */

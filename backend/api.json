@@ -337,7 +337,8 @@
         {
           "name": "paymentstatus",
           "type": "string",
-          "max": 40
+          "max": 40,
+          "readonly": true
         },
         {
           "name": "commissionrate",
@@ -354,6 +355,44 @@
         {
           "name": "completedat",
           "type": "datetime"
+        },
+        {
+          "name": "paymentmethod",
+          "type": "string",
+          "max": 20,
+          "readonly": true
+        },
+        {
+          "name": "reference",
+          "type": "string",
+          "max": 20,
+          "readonly": true
+        },
+        {
+          "name": "providerref",
+          "type": "string",
+          "max": 80,
+          "readonly": true
+        },
+        {
+          "name": "paidat",
+          "type": "datetime",
+          "readonly": true
+        },
+        {
+          "name": "buyername",
+          "type": "string",
+          "max": 80
+        },
+        {
+          "name": "buyeremail",
+          "type": "email",
+          "max": 120
+        },
+        {
+          "name": "buyerphone",
+          "type": "string",
+          "max": 30
         }
       ],
       "access": {
@@ -630,6 +669,33 @@
           "owner"
         ]
       }
+    }
+  ],
+  "secrets": [
+    {
+      "name": "PAYSTACK_SECRET_KEY",
+      "hosts": [
+        "api.paystack.co"
+      ],
+      "header": "bearer"
+    },
+    {
+      "name": "FLUTTERWAVE_SECRET_KEY",
+      "hosts": [
+        "api.flutterwave.com"
+      ],
+      "header": "bearer"
+    },
+    {
+      "name": "NOWPAYMENTS_API_KEY",
+      "hosts": [
+        "api.nowpayments.io"
+      ],
+      "header": "x-api-key"
+    },
+    {
+      "name": "NOWPAYMENTS_IPN_SECRET",
+      "hosts": []
     }
   ]
 }
